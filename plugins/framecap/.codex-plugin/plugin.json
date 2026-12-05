@@ -1,0 +1,32 @@
+{
+  "name": "framecap",
+  "version": "1.1.0",
+  "description": "Lets Codex watch a YouTube video: frames with timestamps, the transcript, full video details, a section map, and a memory of videos it watched before. Runs on your own computer. Needs FrameCap Pro.",
+  "author": {
+    "name": "FrameCap",
+    "url": "https://getframecap.com"
+  },
+  "homepage": "https://getframecap.com/mcp",
+  "license": "LicenseRef-FrameCap",
+  "skills": "./skills/",
+  "mcpServers": "./.mcp.json",
+  "interface": {
+    "displayName": "FrameCap",
+    "shortDescription": "Watch YouTube videos locally",
+    "longDescription": "FrameCap lets Codex watch a YouTube video or a video file on your computer. It saves contact sheets of frames, each frame marked with its time, plus the timestamped transcript, the video's details, a section map and a README that tells Codex what to read first. Earlier captures stay in a library on your computer, so Codex can look up a video it already watched instead of capturing it again. Everything runs on your computer, in your own browser, with the FrameCap Pro extension (Chrome, Edge or Brave) and Node.js 18 or newer. The first capture asks you to click Allow in the browser once. Limits: captures need FrameCap Pro; very long videos take longer.",
+    "developerName": "FrameCap",
+    "category": "Developer Tools",
+    "capabilities": ["Read"],
+    "websiteURL": "https://getframecap.com/mcp",
+    "supportURL": "https://getframecap.com/contact",
+    "privacyPolicyURL": "https://getframecap.com/privacy",
+    "termsOfServiceURL": "https://getframecap.com/terms",
+    "defaultPrompt": [
+      "Watch this YouTube video and follow the tutorial step by step",
+      "Watch this video and copy the code shown on screen",
+      "Summarize this YouTube video section by section"
+    ],
+    "composerIcon": "./assets/icon.png",
+    "logo": "./assets/icon.png"
+  }
+}

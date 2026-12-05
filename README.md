@@ -21,12 +21,30 @@ Your agent then:
 
 You do this once. After that, paste a YouTube link into your agent and ask, for example: "Watch this with FrameCap and list the steps."
 
+## Or install the plugin
+
+**Claude Code**
+
+```
+/plugin marketplace add framecapteam/framecap-agents
+/plugin install framecap@framecap
+```
+
+**Codex**
+
+```
+codex plugin marketplace add framecapteam/framecap-agents
+```
+
+Then open `/plugins` in Codex and install FrameCap.
+
 ## What's in here
 
 | File | What it is |
 |---|---|
 | [AGENTS.md](AGENTS.md) | The setup steps your agent follows |
 | [skills/framecap/SKILL.md](skills/framecap/SKILL.md) | Tells your agent when and how to use FrameCap |
+| [plugins/framecap](plugins/framecap) | The FrameCap plugin for Claude Code, Codex and Antigravity |
 
 ## Or run one command
 

@@ -1,0 +1,9 @@
+{
+  "mcpServers": {
+    "framecap": {
+      "type": "stdio",
+      "command": "npx",
+      "args": ["-y", "framecap-mcp@1.1.0"]
+    }
+  }
+}

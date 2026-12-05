@@ -1,0 +1,20 @@
+{
+  "$schema": "https://antigravity.google/schemas/v1/plugin.json",
+  "name": "framecap",
+  "displayName": "FrameCap",
+  "description": "Lets your agent watch a YouTube video: frames with timestamps, the transcript, video details and a section map. Runs on your own computer.",
+  "version": "1.1.0",
+  "logo": "assets/icon.png",
+  "author": {
+    "name": "FrameCap",
+    "url": "https://getframecap.com"
+  },
+  "homepage": "https://getframecap.com/mcp",
+  "license": "Proprietary",
+  "keywords": ["youtube", "video", "transcript", "frames", "tutorial"],
+  "suggestedPrompts": [
+    "Watch this YouTube video and follow the tutorial step by step",
+    "Watch this video and copy the code shown on screen",
+    "Summarize this YouTube video section by section"
+  ]
+}

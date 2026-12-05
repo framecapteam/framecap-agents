@@ -1,0 +1,20 @@
+{
+  "name": "framecap",
+  "displayName": "FrameCap",
+  "version": "1.1.0",
+  "description": "Lets Claude watch a YouTube video: frames with timestamps, the transcript, full video details, a section map, and a memory of videos it watched before. Runs on your own computer, in your own browser. Needs FrameCap Pro.",
+  "author": {
+    "name": "FrameCap",
+    "url": "https://getframecap.com"
+  },
+  "homepage": "https://getframecap.com/mcp",
+  "repository": "https://github.com/framecapteam/framecap-agents",
+  "license": "LicenseRef-FrameCap",
+  "network": { "hosts": ["registry.npmjs.org"] },
+  "keywords":["youtube", "video", "transcript", "frames", "screenshots", "tutorial"],
+  "icon": "./assets/icon.png",
+  "documentationUrl": "https://getframecap.com/mcp",
+  "supportUrl": "https://getframecap.com/contact",
+  "privacyPolicyUrl": "https://getframecap.com/privacy",
+  "termsOfServiceUrl": "https://getframecap.com/terms"
+}
