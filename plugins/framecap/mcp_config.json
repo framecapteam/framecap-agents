@@ -2,7 +2,7 @@
   "mcpServers": {
     "framecap": {
       "command": "npx",
-      "args": ["-y", "framecap-mcp@1.1.0"]
+      "args": ["-y", "framecap-mcp@latest"]
     }
   }
 }
