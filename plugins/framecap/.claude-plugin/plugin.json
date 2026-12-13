@@ -1,8 +1,8 @@
 {
   "name": "framecap",
   "displayName": "FrameCap",
-  "version": "1.1.0",
-  "description": "Lets Claude watch a YouTube video: frames with timestamps, the transcript, full video details, a section map, and a memory of videos it watched before. Runs on your own computer, in your own browser. Needs FrameCap Pro.",
+  "version": "1.3.2",
+  "description": "Lets Claude watch a YouTube video: frames with timestamps, the transcript, full video details, a section map, and a memory of videos it watched before. Runs on your own computer, in your own browser. Needs the FrameCap Pro extension (Chrome Web Store); the agent connection is part of FrameCap Pro (Free has no agent captures).",
   "author": {
     "name": "FrameCap",
     "url": "https://getframecap.com"
