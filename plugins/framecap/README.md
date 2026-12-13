@@ -4,10 +4,11 @@ FrameCap lets your AI agent watch a YouTube video, or a video file on your compu
 
 - contact sheets of frames, each frame marked with its time
 - the timestamped transcript
-- the video's full details (`metadata.json`)
-- a section map (`map.md`) and a `README.txt` that tells the agent what to read first
+- the video's details (`info.json`) and a `README.txt` that tells the agent what to read first
 
-Earlier captures stay in a library on your computer, so the agent can look up a video it already watched instead of capturing it again.
+With FrameCap Pro lifetime it also saves the video's full details (`metadata.json`) and a section map (`map.md`), and the agent can search the videos it watched before.
+
+Earlier captures stay in a library on your computer, so asking for the same video again answers at once instead of capturing it again.
 
 ## What this plugin contains
 

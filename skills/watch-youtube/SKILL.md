@@ -11,6 +11,8 @@ FrameCap runs on the user's computer, in their own browser, with the FrameCap Pr
 
 FrameCap's agent tools need FrameCap Pro. If a tool says "FrameCap's AI agent connection is part of FrameCap Pro", tell the user and stop. The library tools and `zoom_capture` come with Pro lifetime.
 
+Captures are shared by every AI app on this computer: the capture tools answer at once from FrameCap's library when the video was already captured there (by you or another agent) with what you need. So always call the capture tool; don't skip it because another agent may have watched the video.
+
 If the `search_library` tool is available, search it for the video (link, title or topic) before capturing. If the video is already there, open it with `get_from_library` and skip to step 3. Capture again only if the user asks for it, or needs a part, a frame gap or a quality the saved capture doesn't have.
 
 ## 2. Capture

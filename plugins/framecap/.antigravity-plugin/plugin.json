@@ -2,8 +2,8 @@
   "$schema": "https://antigravity.google/schemas/v1/plugin.json",
   "name": "framecap",
   "displayName": "FrameCap",
-  "description": "Lets your agent watch a YouTube video: frames with timestamps, the transcript, video details and a section map. Runs on your own computer. Needs the FrameCap Pro extension (Chrome Web Store); the agent connection is part of FrameCap Pro (Free has no agent captures).",
-  "version": "1.3.2",
+  "description": "Lets your agent watch YouTube videos and video files: frames with timestamps, the transcript and the video's details. Runs on your own computer. Needs the FrameCap Pro extension (Chrome Web Store); the agent connection is part of FrameCap Pro (Free has no agent captures).",
+  "version": "1.3.3",
   "logo": "assets/icon.png",
   "author": {
     "name": "FrameCap",

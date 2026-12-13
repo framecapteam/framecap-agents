@@ -1,6 +1,6 @@
 # FrameCap for AI agents: set it up, then use it well
 
-You are an AI agent. This file is for FrameCap's MCP server, version 1.3.2 (`framecap-mcp` on npm). It covers setting FrameCap up for the user, what the user sees at each moment, and how to work with captures without wasting their time or your tokens.
+You are an AI agent. This file is for FrameCap's MCP server, version 1.3.3 (`framecap-mcp` on npm). It covers setting FrameCap up for the user, what the user sees at each moment, and how to work with captures without wasting their time or your tokens.
 
 - **Setting up?** Read "How FrameCap works", then do Steps 1 to 7 in order.
 - **Already set up?** Read "During a capture", "After a capture" and "Talk to the user like this".
@@ -146,13 +146,14 @@ npx -y framecap-mcp capture https://www.youtube.com/watch?v=jNQXAC9IVRw --what b
   - `Capturing… 42% · Frame 49 of 117`
   - `Getting the audio ready…`, `Words: 38% · less than a minute left` (video files)
   - `Saving each frame…`, `Packing the ZIP…`
+  - `Paused or slow: the browser window is hidden behind other windows…`: Chrome only draws a video that is on screen. Ask the user to click **Mini player** on FrameCap's button in that tab, or to show the browser. It carries on by itself once it can see the video again.
 - **How long:** a 19-second video takes about 10 seconds; a 29-minute meeting file with speech-to-text took about 3 minutes; the first speech-to-text also downloads the speech model (minutes, once). Smart frames look at more of the video, so they take longer.
 - **When it ends:** with "close the tab" on, the tab closes about **20 seconds after** the capture is saved (the wait lets the browser finish the file), for YouTube and video files alike. It stays open when the capture failed (so its message can be read) or when the user took the tab over (opened another video in it). With "mute" on and "close" off, the sound comes back.
 - **The user can stop it** with the **✕** on FrameCap's button in the tab, or **Stop capture** from the FrameCap icon in the browser's toolbar. The tool then says the user pressed Stop: don't retry unless they ask.
 
 ## After a capture: what you get, and how to read it cheaply
 
-The reply gives the folder (in the project, or the user's FrameCap folder) and the library id. A copy is also kept in FrameCap's library (`~/.framecap/library`, up to 500 videos and 2 GB; the oldest go first).
+The reply gives the folder (in the project, or the user's FrameCap folder) and the library id. The capture is also kept in FrameCap's library (`~/.framecap/library`, up to 500 videos and 2 GB; the oldest go first). On the same drive the two share their files, so it takes the space once.
 
 | File | What it is |
 |---|---|
@@ -199,7 +200,7 @@ What each call cost in a real session (a 19-second video):
 | `zoom_capture` | Captures a short range again, 4 big frames per sheet | `id`, `from`, `to`, `frames` (8; 4 to 24), `area` (`top-left`, `top-right`, `bottom-left`, `bottom-right`, `top`, `bottom`, `left`, `right`, `center`, or `x,y,w,h` in percent, at least 10), `fresh` |
 
 - `id` is the library id from a capture's reply or `search_library` (a YouTube video ID, or `file-…` for a file), or a finished `capture_id`.
-- The same video with the same settings answers from the library at once; `fresh: true` captures again.
+- **Captures are shared by every AI app on this computer.** Before capturing, FrameCap checks its library: a video already captured there (by you or another agent, on any paid plan) answers at once, with no new capture, when it has what you ask for. It captures again only when you need more (a denser gap, 1080p over a 720p capture, Smart frames, or words it didn't capture). So always just call the capture tool; `fresh: true` forces a new capture.
 - A zoom takes at most one frame a second (the reply says when it took fewer).
 - `transcript_in_reply: true` adds the transcript to the reply, for apps that can't open files.
 - A reply carries at most about 3 MB of pictures; a bigger one stays a file and the reply says where.

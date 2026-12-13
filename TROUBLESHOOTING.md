@@ -1,6 +1,6 @@
 # FrameCap troubleshooting for AI agents
 
-Read this before you retry anything. Messages below are the ones FrameCap's MCP server (1.3.2) really sends; the ones marked (FrameCap) come from the FrameCap extension in the browser and are passed on as `FrameCap couldn't capture the video: <reason>`.
+Read this before you retry anything. Messages below are the ones FrameCap's MCP server (1.3.3) really sends; the ones marked (FrameCap) come from the FrameCap extension in the browser and are passed on as `FrameCap couldn't capture the video: <reason>`.
 
 ## 1. Message -> next action
 
