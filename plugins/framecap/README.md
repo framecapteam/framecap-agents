@@ -22,6 +22,16 @@ Earlier captures stay in a library on your computer, so asking for the same vide
 
 The first capture opens the video in your browser and asks you to click **Allow and capture** once.
 
+## Install
+
+In Claude Code:
+
+```
+/plugin install framecap --marketplace framecapteam/framecap-agents
+```
+
+On an older Claude Code: `/plugin marketplace add framecapteam/framecap-agents`, then `/plugin install framecap@framecap`.
+
 ## Use it
 
 Ask your agent, for example: "Watch https://youtu.be/VIDEO_ID with FrameCap and follow the tutorial step by step."
