@@ -1,11 +1,15 @@
 ---
-name: watch-youtube
-description: Watch a YouTube video (or a video file on this computer) with FrameCap and work from what it shows and says. Use when the user shares a YouTube or Shorts link or a video file and wants it watched, summarized, explained or followed step by step, or wants code, commands, slides or on-screen steps copied from it.
+name: framecap
+description: Watch a YouTube video (or a video file on this computer) with FrameCap and work from what it shows and says. Use when the user asks you to watch, follow, summarize or learn from a video, with a link or a file, or wants code, commands, slides or on-screen steps taken from it. Do not use it just because a link appears in a message.
 ---
 
 # Watch a video with FrameCap
 
 FrameCap runs on the user's computer, in their own browser, with the FrameCap Pro extension. Its tools save each capture as files in a folder on this computer.
+
+This skill needs FrameCap Pro (getframecap.com/pricing). To check the setup, run `npx -y framecap-mcp --check`. To install the MCP server, see getframecap.com/mcp.
+
+Use it when the user asks you to watch, follow or learn from a video. A link on its own, with no ask, is not a reason to capture it.
 
 ## 1. Check the library first
 
@@ -26,6 +30,8 @@ If the `search_library` tool is available, search it for the video (link, title 
 - If a capture fails or times out, tell the user exactly what the error says. Don't fill the gap with a transcript from somewhere else.
 
 ## 3. Read in this order: words first, pictures last
+
+**Hard rule: if code, commands or small text matter, zoom into that range first, and never copy code from a small contact sheet.** Use `zoom_capture` on that range (Pro lifetime). Without it, open the full-size frame in `frames/` or call `get_frame`, or ask the user to capture that part again with 4 frames per picture.
 
 1. `README.txt`: what the folder holds and how to read it. Always read it first.
 2. `map.md` (Pro lifetime): the video's sections with their times. Use it to pick what to look at. Without it, `frames.json` lists every frame with its time and what was said then.

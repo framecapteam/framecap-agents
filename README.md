@@ -30,6 +30,14 @@ You do this once. After that, paste a YouTube link into your agent and ask, for 
 /plugin install framecap@framecap
 ```
 
+**Any agent that supports Agent Skills (Claude Code, Codex, Cursor and others)**
+
+```
+npx skills add framecapteam/framecap-agents
+```
+
+This adds the watch skill and the learn-from-video skill.
+
 **Codex**
 
 ```
@@ -45,6 +53,7 @@ Then open `/plugins` in Codex and install FrameCap.
 | [AGENTS.md](AGENTS.md) | The setup steps your agent follows |
 | [TROUBLESHOOTING.md](TROUBLESHOOTING.md) | Every error message and the next action; when to stop and ask; plan limits; a token-cheap workflow |
 | [skills/watch-youtube/SKILL.md](skills/watch-youtube/SKILL.md) | Tells your agent when and how to use FrameCap |
+| [skills/learn-from-video/SKILL.md](skills/learn-from-video/SKILL.md) | Turns a tutorial video into a reusable skill (/learn-from-video <link or file>), with two examples |
 | [plugins/framecap](plugins/framecap) | The FrameCap plugin for Claude Code, Codex and Antigravity |
 
 ## What you get
