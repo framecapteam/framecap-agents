@@ -1,9 +1,10 @@
 # FrameCap for AI agents: set it up, then use it well
 
-You are an AI agent. This file is for FrameCap's MCP server, version 1.3.3 (`framecap-mcp` on npm). It covers setting FrameCap up for the user, what the user sees at each moment, and how to work with captures without wasting their time or your tokens.
+You are an AI agent. This file is for FrameCap's MCP server, version 1.4.0 (`framecap-mcp` on npm). It covers setting FrameCap up for the user, what the user sees at each moment, and how to work with captures without wasting their time or your tokens.
 
 - **Setting up?** Read "How FrameCap works", then do Steps 1 to 7 in order.
 - **Already set up?** Read "During a capture", "After a capture" and "Talk to the user like this".
+- **The user wants more than a summary** (learn a skill, build the app, do the steps, recreate the look)? Read "Learn from a video, not just watch it".
 - **Something went wrong?** Read "Troubleshooting", and [TROUBLESHOOTING.md](TROUBLESHOOTING.md) for every error message. After two failed attempts of the same call, stop and tell the user.
 
 Before each step, tell the user in one short, plain sentence what you're about to do. Ask before you change a file you didn't create. Never remove or replace the user's other MCP servers or settings.
@@ -26,7 +27,7 @@ Before each step, tell the user in one short, plain sentence what you're about t
 | | FrameCap Free | FrameCap Pro (monthly, yearly or lifetime) | Pro lifetime adds |
 |---|---|---|---|
 | Agent captures and tools | None: every tool answers "FrameCap's AI agent connection is part of FrameCap Pro" | YouTube videos and video files, up to 3 hours each, no daily limit, Smart frames, up to 24 frames per picture | |
-| Tools | | `capture_youtube_video`, `capture_local_video`, `get_capture`, `find_moment`, `get_transcript`, `get_frame`, `compare_screens` | `search_library`, `get_from_library`, `zoom_capture` |
+| Tools | | `capture_youtube_video`, `capture_local_video`, `get_capture`, `find_moment`, `get_transcript`, `get_frame`, `compare_screens`, `learn_from_video` | `search_library`, `get_from_library`, `zoom_capture` |
 | In each capture | | Contact sheets, `frames/`, `transcript.txt`, `README.txt`, `frames.json` | The video map (`map.md`, `map.json`), an agent guide (`AGENTS.md`), the video's details (`metadata.json`) |
 
 The user enters their key in the browser (FrameCap menu, **Enter Pro key**). You never see it and never need it. One key works in 2 browsers or profiles at a time.
@@ -80,6 +81,8 @@ npx -y framecap-mcp@latest install --pick <number> --mute on --close-tab on --ca
 
 It saves the choices for every app (`~/.framecap/settings.json`), then adds FrameCap, for every project, to each AI app it finds: Claude Code, Codex, Cursor, Antigravity, VS Code, Windsurf, Gemini CLI, Claude Desktop. Other settings stay as they are; each changed file keeps a backup (`<file>.framecap-backup`). Tell the user which apps got FrameCap.
 
+It also adds the FrameCap skill, so "watch this video" uses FrameCap, to Claude Code, Codex and Antigravity (and to Cursor when Claude Code and Codex aren't there, since Cursor reads theirs). The skill keeps itself up to date; a copy the user edited is left alone.
+
 If your app isn't listed, or the line says `left alone`, add it by hand. Always use `@latest`, so updates reach the user by themselves.
 
 | App | How |
@@ -110,11 +113,13 @@ To see a YouTube video or a video file, run: npx -y framecap-mcp capture <YouTub
 
 ## Step 5: Learn when to use FrameCap
 
-If your app has skills, save https://raw.githubusercontent.com/framecapteam/framecap-agents/main/skills/watch-youtube/SKILL.md as:
-- Claude Code: `~/.claude/skills/watch-youtube/SKILL.md`
-- Codex: `~/.codex/skills/watch-youtube/SKILL.md`
+Step 4 already added the FrameCap skill to the apps that have a skills folder. Every other app can skip this: the server itself tells you how to use it.
 
-Other apps can skip this: the server tells you how to use it.
+Only if you added FrameCap by hand in Claude Code or Codex, save https://raw.githubusercontent.com/framecapteam/framecap-agents/main/skills/framecap/SKILL.md as:
+- Claude Code: `~/.claude/skills/framecap/SKILL.md`
+- Codex: `~/.codex/skills/framecap/SKILL.md`
+
+The rule in short: when the user asks you to watch, follow, learn from, build from or recreate a video, **use FrameCap first**, not yt-dlp, ffmpeg or a transcript site. If FrameCap fails, say so and ask before you use another tool.
 
 ## Step 6: Test it with a short video
 
@@ -184,7 +189,23 @@ What each call cost in a real session (a 19-second video):
 | `compare_screens` | instant | ~200 tokens + two pictures |
 | `zoom_capture` with `area` | ~6 s | ~1,200 tokens |
 
-## The 10 tools
+## Learn from a video, not just watch it
+
+When the user wants more than a summary, call `learn_from_video` first with the `goal` (and `video`, `request` if you have them). It answers at once with the method to follow, step by step. It doesn't capture anything itself: you capture with the tools below.
+
+| `goal` | What the user gets |
+|---|---|
+| `learn` | A reusable skill (a `SKILL.md`), saved after they say yes |
+| `build` | The app, page or project the video shows, in their own project |
+| `do` | The video's steps carried out, one at a time, each one checked |
+| `recreate` | The video's design, motion or animation, rebuilt in code |
+
+- Check that the video really contains the finished result. Tutorials often continue in a second video: tell the user what is missing and offer to capture that one too.
+- Copy code from the full-size frames, never from a small sheet, and use the latest frame that shows it finished.
+- Name the source of each step and value (`S03-F07, 04:12`), and mark what you added yourself as "not in the video".
+- Apps that show MCP prompts also list the four as commands: `learn_from_video`, `build_from_video`, `do_from_video`, `recreate_from_video`.
+
+## The 11 tools
 
 | Tool | What it does | Main options (defaults) |
 |---|---|---|
@@ -198,6 +219,7 @@ What each call cost in a real session (a 19-second video):
 | `search_library` | Searches every video captured before; empty query lists them, newest first | `query`, `limit` (8; 20 for the list) |
 | `get_from_library` | Opens a saved video again, at once; `from`/`to` for one part | `id`, `from`, `to` (seconds) |
 | `zoom_capture` | Captures a short range again, 4 big frames per sheet | `id`, `from`, `to`, `frames` (8; 4 to 24), `area` (`top-left`, `top-right`, `bottom-left`, `bottom-right`, `top`, `bottom`, `left`, `right`, `center`, or `x,y,w,h` in percent, at least 10), `fresh` |
+| `learn_from_video` | Gives you the method to learn from a video, build it, do its steps or recreate it. Captures nothing itself | `goal` (`learn`, `build`, `do`, `recreate`), `video`, `request` |
 
 - `id` is the library id from a capture's reply or `search_library` (a YouTube video ID, or `file-…` for a file), or a finished `capture_id`.
 - **Captures are shared by every AI app on this computer.** Before capturing, FrameCap checks its library: a video already captured there (by you or another agent, on any paid plan) answers at once, with no new capture, when it has what you ask for. It captures again only when you need more (a denser gap, 1080p over a 720p capture, Smart frames, or words it didn't capture). So always just call the capture tool; `fresh: true` forces a new capture.
@@ -208,7 +230,7 @@ What each call cost in a real session (a 19-second video):
 ## Video files and other sites
 
 - **A video file:** `capture_local_video` with its full path. The words come from FrameCap's speech-to-text, **English only**. For another language, pass `subtitles_path`, or capture `what: "pictures"`.
-- **A video on another site** (X, LinkedIn, Reddit, Instagram, TikTok, a course page): FrameCap captures YouTube links and video files. If the user has the video as a file, or can save it with a tool they already use and are allowed to, ask them, then call `capture_local_video` with its full path. Ask before saving anything.
+- **A video on another site** (X, LinkedIn, Reddit, Instagram, TikTok, a course page): FrameCap can't open these links. Tell the user, and ask them for the video file; then call `capture_local_video` with its full path. Don't download it or cut frames with other tools unless the user says so.
 
 ## Talk to the user like this
 

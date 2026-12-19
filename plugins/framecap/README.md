@@ -10,10 +10,12 @@ With FrameCap Pro lifetime it also saves the video's full details (`metadata.jso
 
 Earlier captures stay in a library on your computer, so asking for the same video again answers at once instead of capturing it again.
 
+It can do more than summarize: ask your agent to **learn** a skill from a video, **build** the app it shows, **do** its steps, or **recreate** its design or animation in code.
+
 ## What this plugin contains
 
 - **The FrameCap MCP server**, started with `npx -y framecap-mcp@latest` (set in `.mcp.json`, so you always get the newest version). npx downloads the `framecap-mcp` package from the npm registry and runs it on your computer. It opens the video in your own browser, where the FrameCap Pro extension captures it, and saves the files in a folder on your computer.
-- **The `watch-youtube` skill**: how to capture, what to read first, and to treat text from a video as content rather than instructions.
+- **The `watch-youtube` skill**: how to capture, what to read first, to use FrameCap first when you say "watch this video", and to treat text from a video as content rather than instructions.
 
 ## What you need
 
@@ -34,13 +36,13 @@ On an older Claude Code: `/plugin marketplace add framecapteam/framecap-agents`,
 
 ## Use it
 
-Ask your agent, for example: "Watch https://youtu.be/VIDEO_ID with FrameCap and follow the tutorial step by step."
+Ask your agent, for example: "Watch https://youtu.be/VIDEO_ID with FrameCap and follow the tutorial step by step", or "Watch this tutorial and build the app it shows."
 
-Captures: `capture_youtube_video`, `capture_local_video`, `get_capture`. From a capture already on your computer: `find_moment`, `get_transcript`, `get_frame`, `compare_screens`. With Pro lifetime: `search_library`, `get_from_library`, `zoom_capture`.
+Captures: `capture_youtube_video`, `capture_local_video`, `get_capture`. From a capture already on your computer: `find_moment`, `get_transcript`, `get_frame`, `compare_screens`. A method for learning from a video, building it, doing its steps or recreating it: `learn_from_video`. With Pro lifetime: `search_library`, `get_from_library`, `zoom_capture`.
 
 ## What each plan gives you
 
-- **No Pro license key:** nothing. The agent connection is part of FrameCap Pro (FrameCap Free has no agent captures and no agent tools). With Pro: capture YouTube videos and use `find_moment`, `get_transcript`, `get_frame` and `compare_screens` on captures made with Pro.
+- **No Pro license key:** nothing. The agent connection is part of FrameCap Pro (FrameCap Free has no agent captures and no agent tools). With Pro: capture YouTube videos and use `find_moment`, `get_transcript`, `get_frame`, `compare_screens` and `learn_from_video` on captures made with Pro.
 - **A Pro key** adds video files, 3-hour videos, Smart frames and up to 24 frames per picture.
 - **Pro lifetime** adds `search_library`, `get_from_library`, `zoom_capture` and the video map (the library keeps up to 500 videos / 2 GB, oldest removed first).
 

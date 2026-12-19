@@ -1,6 +1,6 @@
 # FrameCap troubleshooting for AI agents
 
-Read this before you retry anything. Messages below are the ones FrameCap's MCP server (1.3.3) really sends; the ones marked (FrameCap) come from the FrameCap extension in the browser and are passed on as `FrameCap couldn't capture the video: <reason>`.
+Read this before you retry anything. Messages below are the ones FrameCap's MCP server (1.4.0) really sends; the ones marked (FrameCap) come from the FrameCap extension in the browser and are passed on as `FrameCap couldn't capture the video: <reason>`.
 
 ## 1. Message -> next action
 
@@ -17,7 +17,8 @@ Read this before you retry anything. Messages below are the ones FrameCap's MCP 
 | `... No captions found for this video` / `No captions in that part` (FrameCap) | Words-only capture with no captions. Capture pictures only (`what: "pictures"`), or give a different range. |
 | `... Paid and protected videos` / `360° and VR videos can't be captured` (FrameCap) | Can't be captured. Tell the user. |
 | `... YouTube won't play this video here` / `may need you to sign in` (FrameCap) | Ask the user to open the video and sign in or accept the consent page, then retry once. |
-| `That isn't a YouTube video link or ID` | Fix the link (youtube.com, youtu.be, a Shorts link, or the 11-character ID). A video on another site: if the user has it as a file, or can save it with a tool they already use and are allowed to, use `capture_local_video` with its path (Pro). Ask the user first. |
+| `That isn't a YouTube video link or ID` | Fix the link (youtube.com, youtu.be, a Shorts link, or the 11-character ID). A video on another site (X, Instagram, TikTok, a course): FrameCap can't open that link. Tell the user and ask for the video file, then use `capture_local_video` with its path (Pro). Don't download it with other tools unless the user says so. |
+| `goal must be one of: learn, build, do, recreate.` | Call `learn_from_video` again with one of the four. |
 | `There's no video file at` | The path is wrong. Ask the user for the full path. |
 | `FrameCap takes MP4, WebM, MOV, M4V, MKV or AVI files.` | Unsupported type. Tell the user. |
 | `subtitles_path must be an .srt or .vtt file` | Give an existing .srt or .vtt file. |
@@ -64,6 +65,7 @@ Read this before you retry anything. Messages below are the ones FrameCap's MCP 
 | Video files | no | yes | yes |
 | Smart frames | no | yes | yes |
 | `find_moment`, `get_transcript`, `get_frame`, `compare_screens` | no | yes | yes |
+| `learn_from_video` (the captures it uses need Pro) | no captures | yes | yes |
 | `search_library`, `get_from_library`, `zoom_capture`, video map | no | no | yes |
 
 Library: 500 videos / 2 GB, oldest removed first. A reply carries about 3 MB of frame pictures at most.
