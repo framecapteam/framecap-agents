@@ -3,7 +3,7 @@
   "name": "framecap",
   "displayName": "FrameCap",
   "description": "Lets your agent watch YouTube videos and video files: frames with timestamps, the transcript and the video's details. It can also learn a skill from a video, build what it shows, do its steps or recreate it. Runs on your own computer. Needs the FrameCap Pro extension (Chrome Web Store); the agent connection is part of FrameCap Pro (Free has no agent captures).",
-  "version": "1.4.0",
+  "version": "1.5.0",
   "logo": "assets/icon.png",
   "author": {
     "name": "FrameCap",

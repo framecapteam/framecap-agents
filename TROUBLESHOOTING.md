@@ -1,6 +1,6 @@
 # FrameCap troubleshooting for AI agents
 
-Read this before you retry anything. Messages below are the ones FrameCap's MCP server (1.4.0) really sends; the ones marked (FrameCap) come from the FrameCap extension in the browser and are passed on as `FrameCap couldn't capture the video: <reason>`.
+Read this before you retry anything. Messages below are the ones FrameCap's MCP server (1.5.0) really sends; the ones marked (FrameCap) come from the FrameCap extension in the browser and are passed on as `FrameCap couldn't capture the video: <reason>`.
 
 ## 1. Message -> next action
 
@@ -23,7 +23,9 @@ Read this before you retry anything. Messages below are the ones FrameCap's MCP 
 | `FrameCap takes MP4, WebM, MOV, M4V, MKV or AVI files.` | Unsupported type. Tell the user. |
 | `subtitles_path must be an .srt or .vtt file` | Give an existing .srt or .vtt file. |
 | `FrameCap's speech-to-text writes down English only` | Don't pass another `language`. For another language give `subtitles_path`, or capture `what: "pictures"`. |
-| `gap_seconds must be between 1 and 30` | Use 1 to 30. 0.5 is only for YouTube Shorts. |
+| `gap_seconds must be between 0.1 and 30` | Use 1 to 30, or 0.1 to 1 for a short part. |
+| `A frame every 0.1 s works for a part of up to 20 s: give start and end` | Give `start` and `end` for the part that moves: up to 20 s at 0.1, 40 s at 0.2. For the whole video use 1 or more. |
+| `you asked for a frame every 0.1 s, and this capture has one every 1 s` | FrameCap in the browser is older than 2.2. Ask the user to update it, then capture that part again with `fresh: true`. |
 | `frames_per_picture must be 2 to 24` | Use 2 to 24 (usually 2, 4, 6, 9, 12, 16, 24). |
 | `resolution must be 720p or 1080p` | Use one of the two. |
 | `... must look like 1:30 or 1:02:00` | Minutes and seconds must be under 60. |
